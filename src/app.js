@@ -12,10 +12,17 @@ const cover = `
 <p>책을 읽다가 <strong>점선 밑줄</strong>이 있는 낱말을 누르면 뜻이 나타납니다.</p>
 <p class="note">개인이 공부용으로 만드는 비영리 시제품입니다. 내용은 계속 검토 중이며, 각 회사의 공식 자료가 아닙니다.</p>`;
 
+// 쪽 아래에 접어 두는 근거 자료 목록
+function references(sources) {
+  if (!sources) return '';
+  const items = sources.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a></li>`).join('');
+  return `<details class="note"><summary>이 쪽의 근거 자료 (대부분 영어, 2026년 12월 확인)</summary><ul>${items}</ul></details>`;
+}
+
 // 쪽 순서: 표지 → 1장
 const pages = [
   { hash: '#/cover', label: '표지', html: cover },
-  ...CHAPTER_ONE.map((p, i) => ({ hash: `#/ch1/${i + 1}`, label: p.title, html: `<p class="kicker">1장. 모래가 웨이퍼가 되기까지</p><h1>${p.title}</h1>${p.html}`, sub: true })),
+  ...CHAPTER_ONE.map((p, i) => ({ hash: `#/ch1/${i + 1}`, label: p.title, html: `<p class="kicker">1장. 모래가 웨이퍼가 되기까지</p><h1>${p.title}</h1>${p.html}${references(p.sources)}`, sub: true })),
 ];
 
 function tocItem(content, className) {
