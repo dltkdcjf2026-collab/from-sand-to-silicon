@@ -1,4 +1,4 @@
-import { CHAPTER_ONE, GLOSSARY, QUIZ, UPCOMING } from './book.js';
+import { CHAPTERS, GLOSSARY, UPCOMING } from './book.js';
 import { renderNews } from './news.js';
 
 const page = document.querySelector('#page');
@@ -16,13 +16,20 @@ const cover = `
 function references(sources) {
   if (!sources) return '';
   const items = sources.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a></li>`).join('');
-  return `<details class="note"><summary>이 쪽의 근거 자료 (대부분 영어, 2026년 12월 확인)</summary><ul>${items}</ul></details>`;
+  return `<details class="note"><summary>이 쪽의 근거 자료 (2026년 12월 확인)</summary><ul>${items}</ul></details>`;
 }
 
-// 쪽 순서: 표지 → 1장
+// 쪽 순서: 표지 → 1장 → 2장 …
 const pages = [
   { hash: '#/cover', label: '표지', html: cover },
-  ...CHAPTER_ONE.map((p, i) => ({ hash: `#/ch1/${i + 1}`, label: p.title, html: `<p class="kicker">1장. 모래가 웨이퍼가 되기까지</p><h1>${p.title}</h1>${p.html}${references(p.sources)}`, sub: true })),
+  ...CHAPTERS.flatMap((chapter, c) => chapter.pages.map((p, i) => ({
+    hash: `#/ch${c + 1}/${i + 1}`,
+    label: p.title,
+    html: `<p class="kicker">${chapter.title}</p><h1>${p.title}</h1>${p.html}${references(p.sources)}`,
+    sub: true,
+    heading: i === 0 ? chapter.title : null,
+    quiz: chapter.quiz,
+  }))),
 ];
 
 function tocItem(content, className) {
@@ -37,7 +44,7 @@ function buildToc() {
     const a = document.createElement('a');
     a.href = p.hash;
     a.textContent = p.label;
-    if (p.hash === '#/ch1/1') toc.append(tocItem('1장. 모래가 웨이퍼가 되기까지', 'chapter'));
+    if (p.heading) toc.append(tocItem(p.heading, 'chapter'));
     toc.append(tocItem(a, p.sub ? 'sub' : ''));
   }
   for (const name of UPCOMING) toc.append(tocItem(`${name} (준비 중)`, 'chapter soon'));
@@ -59,8 +66,8 @@ function pager(index) {
   return nav;
 }
 
-function buildQuiz(root) {
-  QUIZ.forEach((quiz, number) => {
+function buildQuiz(root, questions) {
+  questions.forEach((quiz, number) => {
     const set = document.createElement('fieldset');
     const legend = document.createElement('legend');
     legend.textContent = `문제 ${number + 1}`;
@@ -105,7 +112,7 @@ function route() {
   } else {
     page.innerHTML = pages[index].html;
     const quiz = page.querySelector('#quiz');
-    if (quiz) buildQuiz(quiz);
+    if (quiz) buildQuiz(quiz, pages[index].quiz);
     page.append(pager(index));
   }
   if (window.matchMedia('(max-width: 800px)').matches) tocBox.open = false;
