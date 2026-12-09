@@ -1,0 +1,7 @@
+data/news.json
+data/feed-notes.json
+data/summaries.local.json
+.claude/
+_site/
+node_modules/
+.claude/settings.local.json

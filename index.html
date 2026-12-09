@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+  <meta name="referrer" content="no-referrer">
+  <title>From Sand to Silicon — 쉽게 읽는 반도체</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#/cover">From Sand to Silicon</a>
+    <nav aria-label="주 메뉴">
+      <a href="#/ch1/1" data-section="book">책 읽기</a>
+      <a href="#/news" data-section="news">최신 뉴스</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <aside>
+      <details id="toc-box">
+        <summary>차례</summary>
+        <ol id="toc"></ol>
+      </details>
+    </aside>
+    <main id="page" tabindex="-1"></main>
+  </div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
