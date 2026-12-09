@@ -7,7 +7,7 @@
 - 인터넷에 공개될 수 있으므로 **회사 내부 자료, 고객 거래 정보, 개인 정보, 로컬 경로를 앱에 넣지 않는다.**
 - 기사 본문을 복사하지 않는다. 제목, 직접 쓴 짧은 요약, 원문 링크만 보여 준다.
 - 공개 사이트에는 `docs/source-terms.md`에서 허용으로 표시한 출처만 싣는다.
-- 매일 예약 작업은 `data/summaries.json`만 자동으로 올린다. 그 밖의 `git push`는 사용자 확인 후에 한다.
+- 매일 예약 작업은 `data/summaries.json`과 `data/public-snapshot.json`만 자동으로 올린다. 그 밖의 `git push`는 사용자 확인 후에 한다.
 
 ## 구조
 - `index.html`, `style.css`, `src/` — 앱 화면. 책 내용은 `src/book.js`.

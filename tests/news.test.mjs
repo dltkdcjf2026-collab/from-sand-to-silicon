@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { SOURCES, companiesOf, parseDate, parseFeed, safeLink, sourcesFor, toItems } from '../scripts/lib/news.mjs';
+import { SOURCES, companiesOf, makeSnapshot, parseDate, parseFeed, safeLink, sourcesFor, toItems } from '../scripts/lib/news.mjs';
 
 const general = { id: 'general', filter: true, hosts: ['www.yna.co.kr'] };
 const source = (id) => SOURCES.find((s) => s.id === id) ?? general;
@@ -57,4 +57,16 @@ test('공개 요약 파일에는 허용된 출처만 있고 형식이 올바르�
     assert.ok(safeLink(link, sourcesFor(true).flatMap((s) => s.hosts)), `공개할 수 없는 출처: ${link}`);
     assert.ok(entry.title && entry.summary && /^\d{4}-\d{2}-\d{2}$/.test(entry.writtenAt), link);
   }
+});
+
+test('공개용 목록에는 허용된 출처만, 소개글 없이 담는다', () => {
+  const items = [{ sourceId: 'samsung', title: 'a', description: '본문' }, { sourceId: 'micron', title: 'b' }];
+  const previous = [{ sourceId: 'skhynix', title: '지난 글' }];
+  assert.deepEqual(makeSnapshot(items, previous), [{ sourceId: 'samsung', title: 'a' }, { sourceId: 'skhynix', title: '지난 글' }]);
+});
+
+test('올려 둔 공개용 목록에 허용되지 않은 출처가 없다', async () => {
+  const snapshot = JSON.parse(await readFile(new URL('../data/public-snapshot.json', import.meta.url), 'utf8'));
+  const hosts = sourcesFor(true).flatMap((s) => s.hosts);
+  for (const item of snapshot) assert.ok(safeLink(item.link, hosts) && !('description' in item), item.link);
 });

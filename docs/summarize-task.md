@@ -10,7 +10,8 @@ PC 예약 작업이 이 순서대로 실행한다. 작업 폴더는 이 저장�
    - 출처가 `samsung`, `skhynix` → `data/summaries.json` (공개)
    - 그 밖의 출처 → `data/summaries.local.json` (PC 전용, 절대 올리지 않음)
 6. `node --test tests/*.test.mjs` 를 실행한다. 하나라도 실패하면 올리지 말고 보고한다.
-7. `data/summaries.json` 이 바뀌었으면 **그 파일만** 커밋하고 `git push` 한다.
+7. `data/summaries.json`, `data/public-snapshot.json` 이 바뀌었으면 **이 두 파일만** 커밋하고 `git push` 한다.
+   (SK hynix 서버가 GitHub의 접속을 거부해, 공개 사이트는 PC에서 올린 목록을 사용한다.)
 8. 추가한 건수와 올렸는지 여부를 짧게 보고한다.
 
 ## 요약 규칙

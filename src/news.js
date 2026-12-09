@@ -111,12 +111,14 @@ export async function renderNews(root) {
   const companies = present(COMPANIES, (item, value) => item.companies.includes(value));
   const types = present(TYPES, (item, value) => item.type === value);
 
-  const failed = news.status.filter((s) => !s.ok).map((s) => s.name);
+  const failed = news.status.filter((s) => !s.ok && !s.count).map((s) => s.name);
+  const older = news.status.filter((s) => !s.ok && s.count).map((s) => s.name);
   root.replaceChildren(
     el('h1', '최신 반도체 뉴스'),
     el('p', `마지막 수집: ${dayTime(news.updatedAt)} (한국 시간)`, 'note'),
   );
   if (failed.length) root.append(el('p', `이번에 가져오지 못한 곳: ${failed.join(', ')}`, 'note'));
+  if (older.length) root.append(el('p', `미리 받아 둔 목록을 보여 주는 곳: ${older.join(', ')}`, 'note'));
   root.append(chips('company', companies));
   if (types.length > 2) root.append(chips('type', types));
   const rest = elsewhere(news.status.map((s) => s.id));

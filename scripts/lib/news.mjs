@@ -109,3 +109,13 @@ export function toItems(xml, source, limit = 15) {
     .filter((item) => !titles.has(item.title) && titles.add(item.title))
     .slice(0, limit);
 }
+
+// PC에서 받은 공개 가능 목록. 일부 사이트는 GitHub 서버의 접속을 거부하므로 이 목록으로 대신한다.
+export function makeSnapshot(items, previous = []) {
+  const publishable = sourcesFor(true);
+  return publishable.flatMap((source) => {
+    const fresh = items.filter((item) => item.sourceId === source.id);
+    const list = fresh.length ? fresh : previous.filter((item) => item.sourceId === source.id);
+    return list.map(({ description, ...item }) => item);
+  });
+}
