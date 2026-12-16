@@ -4,6 +4,18 @@
   "source": "삼성전자 반도체 뉴스룸",
   "type": "official",
   "lang": "ko",
+  "title": "[CES 2027 혁신상 수상작] UFS 5.0: 업계 최초 온디바이스 AI에 최적화된 차세대 스토리지 솔루션",
+  "link": "https://news.samsungsemiconductor.com/kr/ces-2027-%ed%98%81%ec%8b%a0%ec%83%81-%ec%88%98%ec%83%81%ec%9e%91-ufs-5-0-%ec%97%85%ea%b3%84-%ec%b5%9c%ec%b4%88-%ec%98%a8%eb%94%94%eb%b0%94%ec%9d%b4%ec%8a%a4-ai%ec%97%90-%ec%b5%9c%ec%a0%81%ed%99%94/",
+  "date": "2026-12-15T02:20:23.000Z",
+  "companies": [
+   "samsung"
+  ]
+ },
+ {
+  "sourceId": "samsung",
+  "source": "삼성전자 반도체 뉴스룸",
+  "type": "official",
+  "lang": "ko",
   "title": "삼성, 임직원과 함께 연말 이웃사랑 나눔 실천",
   "link": "https://news.samsungsemiconductor.com/kr/%ec%82%bc%ec%84%b1-%ec%9e%84%ec%a7%81%ec%9b%90%ea%b3%bc-%ed%95%a8%ea%bb%98-%ec%97%b0%eb%a7%90-%ec%9d%b4%ec%9b%83%ec%82%ac%eb%9e%91-%eb%82%98%eb%88%94-%ec%8b%a4%ec%b2%9c/",
   "date": "2026-12-01T03:00:02.000Z",
@@ -168,15 +180,15 @@
   ]
  },
  {
-  "sourceId": "samsung",
-  "source": "삼성전자 반도체 뉴스룸",
+  "sourceId": "skhynix",
+  "source": "SK hynix 뉴스룸",
   "type": "official",
   "lang": "ko",
-  "title": "인공지능의 발전과 AI Chip, 이를 뒷받침하는 HBM",
-  "link": "https://news.samsungsemiconductor.com/kr/%ec%9d%b8%ea%b3%b5%ec%a7%80%eb%8a%a5%ec%9d%98-%eb%b0%9c%ec%a0%84%ea%b3%bc-ai-chip-%ec%9d%b4%eb%a5%bc-%eb%92%b7%eb%b0%9b%ec%b9%a8%ed%95%98%eb%8a%94-hbm/",
-  "date": "2026-10-28T00:00:02.000Z",
+  "title": "“메모리 성능이 곧 AI 성능”… SK하이닉스, IEDM 2026 기조연설에서 ‘통합 AI 메모리 플랫폼’ 비전 제시",
+  "link": "https://news.skhynix.co.kr/keynote-speech-in-iedm-2026-06/",
+  "date": "2026-12-15T05:14:44.000Z",
   "companies": [
-   "samsung"
+   "skhynix"
   ]
  },
  {
@@ -185,44 +197,8 @@
   "type": "official",
   "lang": "ko",
   "title": "[We Do Together] 협력사가 ’준비된 신입‘을 만나기까지… 사람 고민을 함께 푸는 법",
-  "link": "https://news.skhynix.co.kr/we-do-together-ep4/",
-  "date": "2026-12-15T00:00:05.000Z",
-  "companies": [
-   "skhynix"
-  ]
- },
- {
-  "sourceId": "skhynix",
-  "source": "SK hynix 뉴스룸",
-  "type": "official",
-  "lang": "ko",
-  "title": "SK하이닉스, ‘GSA 어워즈’ 아시아 태평양 부문 2년 연속 수상",
-  "link": "https://news.skhynix.co.kr/gsa-awards-2026-winner/",
-  "date": "2026-12-12T23:30:34.000Z",
-  "companies": [
-   "skhynix"
-  ]
- },
- {
-  "sourceId": "skhynix",
-  "source": "SK hynix 뉴스룸",
-  "type": "official",
-  "lang": "ko",
-  "title": "[SAINTA] The Memory of Christmas",
-  "link": "https://news.skhynix.co.kr/sainta-the-memory-of-christmas-2/",
-  "date": "2026-12-11T00:12:46.000Z",
-  "companies": [
-   "skhynix"
-  ]
- },
- {
-  "sourceId": "skhynix",
-  "source": "SK hynix 뉴스룸",
-  "type": "official",
-  "lang": "ko",
-  "title": "[Tech Note] ‘로봇의 실시간 판단을 완성하다‘, 피지컬 AI 시대의 메모리",
-  "link": "https://news.skhynix.co.kr/tech-note-series-ep4-8/",
-  "date": "2026-12-10T00:43:15.000Z",
+  "link": "https://news.skhynix.co.kr/we-do-together-ep4-13/",
+  "date": "2026-12-15T00:38:56.000Z",
   "companies": [
    "skhynix"
   ]
