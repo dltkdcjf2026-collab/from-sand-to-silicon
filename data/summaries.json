@@ -138,5 +138,20 @@
     "title": "SK하이닉스-기획예산처, ‘탄소제거 산업 육성’ 업무협약 체결",
     "summary": "SK하이닉스가 기획예산처와 탄소제거 산업을 키우기 위한 업무협약을 맺고 기념 촬영을 했다는 소식입니다.",
     "writtenAt": "2026-12-21"
+  },
+  "https://news.samsungsemiconductor.com/kr/ces-2027-%ed%98%81%ec%8b%a0%ec%83%81-%ec%88%98%ec%83%81%ec%9e%91-lpddr5x-socamm2-%ec%a0%80%ec%a0%84%eb%a0%a5-%eb%aa%a8%eb%b0%94%ec%9d%bc-%eb%a9%94%eb%aa%a8%eb%a6%ac-%ea%b8%b0%eb%b0%98-%ec%bb%b4/": {
+    "title": "[CES 2027 혁신상 수상작] LPDDR5X SOCAMM2: 저전력 모바일 메모리 기반 컴팩트 AI 서버용 모듈",
+    "summary": "삼성전자의 LPDDR5X SOCAMM2가 CES 2027 혁신상을 받았습니다. 스마트폰에 쓰는 저전력 메모리를 바탕으로 만든, 작은 AI 서버용 메모리 모듈입니다. 개발한 사람들의 이야기를 담은 인터뷰 기사입니다.",
+    "writtenAt": "2026-12-22"
+  },
+  "https://news.samsungsemiconductor.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-ds%ec%98%a8-%eb%a7%88%ec%9d%8c-%ec%8b%9c%eb%84%a4%eb%a7%88-%ea%b0%9c%ec%b5%9c-%eb%b0%98%eb%8f%84%ec%b2%b4-%ec%83%81%ec%a3%bc-%ed%98%91%eb%a0%a5/": {
+    "title": "삼성전자 ‘DS온 마음 시네마’ 개최, 반도체 상주 협력사 임직원 가족 6만 명에 영화 선물",
+    "summary": "삼성전자가 12월 21일부터 23일까지 반도체 사업장에 상주하는 협력사 직원과 가족을 초청해 영화를 함께 보는 'DS온 마음 시네마' 행사를 엽니다. 협력사 164곳의 직원과 가족 약 6만 명이 대상입니다.",
+    "writtenAt": "2026-12-22"
+  },
+  "https://news.skhynix.co.kr/hbm-stco-in-iedm-2026-7/": {
+    "title": "AI 서비스마다 ‘최적 메모리’가 다르다… SK하이닉스, 소자부터 AI 시스템까지 잇는 차세대 HBM ‘STCO’ 플랫폼 IEDM 2026서 공개",
+    "summary": "SK하이닉스가 IEDM 2026 학회에서 차세대 HBM(AI용 고성능 메모리) 'STCO' 플랫폼을 공개했습니다. AI 서비스마다 필요한 메모리가 다르다는 점에 맞춰, 소자부터 AI 시스템까지 함께 설계하는 방식입니다.",
+    "writtenAt": "2026-12-22"
   }
 }
