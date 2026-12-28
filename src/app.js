@@ -123,7 +123,8 @@ function route() {
 page.addEventListener('click', (event) => {
   const button = event.target.closest('.term');
   if (!button) return;
-  const block = button.closest('p, li');
+  // 낱말은 문단, 목록, 기호 풀이, 비유 상자 어디에나 있을 수 있다
+  const block = button.closest('p, li, dt, dd, div');
   const key = button.dataset.term;
   const open = block.querySelector(`.definition[data-for="${key}"]`);
   button.setAttribute('aria-expanded', String(!open));

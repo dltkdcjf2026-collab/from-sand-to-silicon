@@ -33,6 +33,9 @@ h2 { font-size: 1.15rem; margin: 28px 0 8px; }
 .analogy { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; margin: 20px 0; }
 figure { margin: 24px 0; }
 figure svg { width: 100%; height: auto; }
+.photo img { display: block; max-width: 100%; max-height: 420px; width: auto; height: auto; margin: 0 auto 8px; border-radius: 8px; }
+.credit { font-size: .75rem; }
+.credit a { color: inherit; }
 figcaption { color: var(--muted); font-size: .85rem; text-align: center; }
 svg text { fill: var(--ink); font-size: 15px; text-anchor: middle; }
 svg .small { fill: var(--muted); font-size: 12px; }
@@ -43,7 +46,7 @@ svg .stroke { fill: none; stroke: var(--accent); stroke-width: 2; }
 .steps li { margin-bottom: 12px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 .term { border: 0; background: none; padding: 0; color: var(--accent); border-bottom: 2px dotted var(--accent); }
-.definition { display: block; margin: 8px 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); font-size: .93rem; }
+.definition { display: block; font-weight: normal; margin: 8px 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); font-size: .93rem; }
 dt { font-weight: bold; margin-top: 14px; }
 dd { margin: 2px 0 0; }
 fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 18px; padding: 12px 16px; }

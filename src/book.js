@@ -48,6 +48,14 @@ export const GLOSSARY = {
   mbb: ['방습 봉투', '습기가 거의 통하지 않는 포장 봉투.'],
   desiccant: ['건조제', '습기를 빨아들이는 재료.'],
   hic: ['습도 지시 카드', '색이 변해 봉투 안 습기를 알려 주는 카드.'],
+  emboss: ['엠보스 방식', '띠를 볼록하게 성형해 부품이 들어갈 칸을 만드는 방식.'],
+  punch: ['펀치 방식', '띠에 구멍을 뚫어 칸을 만들고 아래를 따로 막는 방식.'],
+  sprocket: ['이송 구멍', '기계가 톱니를 걸어 테이프를 일정하게 보내는 둥근 구멍.'],
+  peel: ['박리 강도', '커버 테이프를 떼어낼 때 필요한 힘.'],
+  cavity: ['캐비티(부품 칸)', '캐리어 테이프에서 부품이 하나씩 들어가는 칸.'],
+  pitch: ['피치', '칸이나 구멍이 되풀이되는 간격.'],
+  leader: ['리더', '테이프 시작 부분의 부품 없는 여유 구간.'],
+  trailer: ['트레일러', '테이프 끝 부분의 부품 없는 여유 구간.'],
   idm: ['종합 반도체 회사(IDM)', '설계와 생산을 모두 하는 회사.'],
   fabless: ['팹리스', '공장 없이 설계에 집중하는 회사.'],
   foundry: ['파운드리', '다른 회사가 설계한 칩을 만들어 주는 곳.'],
@@ -140,6 +148,14 @@ ${process}
   <li><strong>결정 키우기</strong> — 폴리실리콘을 약 1,414℃ 이상에서 녹이고, 작은 씨앗 결정을 담갔다가 돌리면서 천천히 끌어올리면 ${term('ingot')}이 됩니다. 이 방법을 <em>초크랄스키법</em>이라고 합니다.</li>
   <li><strong>얇게 자르고 닦기</strong> — 잉곳을 톱으로 얇게 자른 뒤, 갈아 내고 약품으로 다듬고 거울처럼 연마하면 ${term('wafer')}가 완성됩니다.</li>
 </ol>
+<figure class="photo">
+  <img src="assets/photos/ingot.jpg" alt="전시대 위의 실리콘 잉곳" loading="lazy">
+  <figcaption>전시된 잉곳 — 가운데 끝이 뾰족한 검은 원기둥입니다<br><span class="credit">사진: ArticCynda, <a href="https://commons.wikimedia.org/wiki/File:Monocrystalline_silicon_ingot.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a> (크기를 줄임)</span></figcaption>
+</figure>
+<figure class="photo">
+  <img src="assets/photos/wafer.jpg" alt="무지갯빛이 도는 12인치 웨이퍼" loading="lazy">
+  <figcaption>12인치 웨이퍼 — 회로를 새긴 뒤의 모습이라 작은 네모가 가득합니다<br><span class="credit">사진: Peellden, <a href="https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> (크기를 줄임)</span></figcaption>
+</figure>
 <p>지름 300mm(12인치) 웨이퍼의 일반적인 두께는 약 0.775mm입니다. 이 원판 하나에 ${term('die', '다이')} 여러 개를 한꺼번에 만듭니다.</p>
 <div class="analogy"><strong>숫자로 느껴 보기</strong><br>순도 99.999999999%를 단순히 계산하면, <strong>1,000억</strong> 가운데 불순물이 1 정도라는 뜻입니다.</div>`,
     sources: [
@@ -219,6 +235,10 @@ const chapterTwo = [
   <li><strong>빛 쬐기</strong> — 회로 모양이 담긴 ${term('mask')}를 거쳐 빛을 비춥니다. 이 일을 ${term('exposure')}이라고 합니다.</li>
   <li><strong>현상</strong> — 약품으로 감광액의 일부를 녹여 내면 회로 모양이 남습니다. 감광액 종류에 따라 빛을 받은 곳이 없어지기도 하고, 남기도 합니다.</li>
 </ol>
+<figure class="photo">
+  <img src="assets/photos/photomask.jpg" alt="검은 틀의 포토마스크" loading="lazy">
+  <figcaption>포토마스크 — 유리판에 회로 밑그림이 담겨 있습니다<br><span class="credit">사진: Peellden, <a href="https://commons.wikimedia.org/wiki/File:Semiconductor_photomask.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> (크기를 줄임)</span></figcaption>
+</figure>
 <p>더 가는 선을 그리려고 파장이 아주 짧은 빛인 <strong>EUV(극자외선)</strong>를 쓰기도 합니다.</p>
 <div class="analogy"><strong>쉬운 비유 — 그림자 놀이</strong><br>손 모양대로 벽에 그림자가 생기듯, 마스크의 모양대로 빛이 닿는 곳과 닿지 않는 곳이 나뉩니다.</div>`,
     sources: [
@@ -311,6 +331,10 @@ const chapterThree = [
 <p>${term('dram')}의 기억 칸 하나는 <strong>${term('transistor')} 1개와 ${term('capacitor')} 1개</strong>로 되어 있습니다. 커패시터에 전하가 차 있는지 비어 있는지로 1과 0을 구분합니다.</p>
 <p>그런데 커패시터에 담긴 전하는 조금씩 새어 나갑니다. 그래서 지워지기 전에 주기적으로 다시 채워 줘야 하는데, 이것을 ${term('refresh')}라고 합니다. 전원을 끄면 내용이 사라지므로 ${term('volatile')} 메모리라고 부릅니다.</p>
 <p>대신 읽고 쓰는 속도가 낸드보다 훨씬 빨라, 컴퓨터와 스마트폰이 지금 하는 일을 올려 두는 <strong>주기억장치</strong>로 씁니다.</p>
+<figure class="photo">
+  <img src="assets/photos/dram-module.jpg" alt="포장 용기에 담긴 D램 모듈 두 개" loading="lazy">
+  <figcaption>D램 모듈 두 개 — 초록 기판 위의 검은 네모가 칩입니다<br><span class="credit">사진: Dsimic, <a href="https://commons.wikimedia.org/wiki/File:Two_8_GB_DDR4-2133_ECC_1.2_V_RDIMMs.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (크기를 줄임)</span></figcaption>
+</figure>
 <div class="analogy"><strong>쉬운 비유 — 구멍 난 물컵</strong><br>물(전하)이 조금씩 새는 컵이라 계속 다시 채워 줘야 "가득 참"을 기억할 수 있습니다.</div>`,
     sources: [
       ['SK hynix 뉴스룸: D램과 낸드플래시의 차이', 'https://news.skhynix.co.kr/dram-and-nand-flash/'],
@@ -371,6 +395,10 @@ const chapterFour = [
     title: '패키징: 칩에 옷과 다리 달기',
     html: `
 <p>웨이퍼 위의 ${term('die', '다이')}는 아주 얇고 약합니다. ${term('packaging')}은 이 칩을 <strong>보호</strong>하고, 바깥 기판과 <strong>전기로 연결</strong>하는 일입니다.</p>
+<figure class="photo">
+  <img src="assets/photos/die.jpg" alt="금색 받침 가운데에 놓인 작은 다이" loading="lazy">
+  <figcaption>뚜껑을 연 옛날 칩 — 가운데 작은 네모가 다이입니다<br><span class="credit">사진: Analogdesigner, <a href="https://commons.wikimedia.org/wiki/File:Fairchild_uA741_opamp_6920.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (크기를 줄임)</span></figcaption>
+</figure>
 <ol class="steps">
   <li><strong>뒷면 갈기</strong> — 웨이퍼를 원하는 두께가 될 때까지 갈아 냅니다.</li>
   <li><strong>자르기</strong> — 톱날이나 레이저로 칩을 하나씩 나눕니다. 이것이 ${term('dicing')}입니다.</li>
@@ -389,6 +417,10 @@ const chapterFour = [
     html: `
 <h2>와이어 본딩 — 가는 금속선으로 잇기</h2>
 <p>${term('wirebond')}은 칩의 연결 자리와 받침을 아주 가는 금속선으로 잇는 방법입니다. 금선을 많이 씁니다.</p>
+<figure class="photo">
+  <img src="assets/photos/wire-bonding.jpg" alt="칩 가장자리를 금선으로 이은 모습" loading="lazy">
+  <figcaption>와이어 본딩 — 칩 가장자리에서 금색 선이 뻗어 있습니다<br><span class="credit">사진: Ashkananisi7, <a href="https://commons.wikimedia.org/wiki/File:The_bonding_wire_of_a_typical_chip..jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (크기를 줄임)</span></figcaption>
+</figure>
 <h2>플립칩 — 뒤집어서 바로 붙이기</h2>
 <p>${term('flipchip')}은 칩 표면에 작은 돌기(범프)를 만들고, 칩을 뒤집어 받침에 바로 붙입니다. 전기가 가는 길이 짧아져 빠른 동작에 유리합니다.</p>
 <div class="analogy"><strong>쉬운 비유 — 전선과 콘센트</strong><br>와이어 본딩은 긴 전선을 한 가닥씩 꽂는 것, 플립칩은 플러그를 콘센트에 바로 끼우는 것과 비슷합니다.</div>`,
@@ -433,6 +465,211 @@ const packingFigure = `
 <figcaption>반도체를 담는 대표적인 세 가지 방법 (단순하게 그렸습니다)</figcaption>
 </figure>`;
 
+// 두 가지 캐리어 테이프를 옆에서 본 그림 (직접 그린 개념도)
+const tapeFigure = `
+<figure>
+<svg viewBox="0 0 600 140" role="img" aria-label="엠보스 방식과 펀치 방식의 단면 비교">
+  <path class="stroke" d="M30 45H60V90H120V45H170V90H230V45H270"/>
+  <path class="stroke" d="M30 36H270"/>
+  <rect class="shape" x="68" y="62" width="44" height="24"/><rect class="shape" x="178" y="62" width="44" height="24"/>
+  <path class="box" d="M330 45H360V90H330Z M420 45H470V90H420Z M530 45H570V90H530Z"/>
+  <path class="stroke" d="M330 36H570 M330 98H570"/>
+  <rect class="shape" x="368" y="62" width="44" height="24"/><rect class="shape" x="478" y="62" width="44" height="24"/>
+  <text x="150" y="125">엠보스: 눌러서 만든 칸</text><text x="450" y="125">펀치: 뚫고 아래를 막은 칸</text>
+</svg>
+<figcaption>옆에서 본 모습 (이해를 돕는 개념도이며 규격 도면이 아닙니다)</figcaption>
+</figure>`;
+
+const EIA_SOURCES = [['EIA-481-F 표준 판매 안내 (원문은 유료)', 'https://www.dinmedia.de/en/standard/eia-481-f/346304094']];
+const EIA_NOTE = '<p class="note">EIA-481-F의 요점을 직접 풀어 쓴 것입니다. 치수·허용오차·시험값은 싣지 않았으니, 실제 업무에는 정식으로 구입한 원문의 최신판을 확인하세요.</p>';
+
+// 테이프 개념도 (직접 그림, 실제 비율 아님): 위에서 본 모습, 옆에서 자른 모습, 구부린 모습
+const dimH = (x1, x2, y) => `<path class="stroke" d="M${x1} ${y}H${x2} M${x1} ${y - 6}v12 M${x2} ${y - 6}v12"/>`;
+const dimV = (x, y1, y2) => `<path class="stroke" d="M${x} ${y1}V${y2} M${x - 6} ${y1}h12 M${x - 6} ${y2}h12"/>`;
+const guide = (d) => `<path class="stroke" stroke-dasharray="4 4" opacity="0.6" d="${d}"/>`;
+
+const tapeTopFigure = `
+<figure>
+<svg viewBox="0 0 600 320" role="img" aria-label="캐리어 테이프를 위에서 본 개념도: W, P0, P1, P2, F, E1, D0, D1, A0, B0, S1">
+  <rect class="box" x="55" y="45" width="475" height="220"/>
+  ${[100, 180, 260, 340, 420, 500].map((x) => `<circle class="stroke" cx="${x}" cy="80" r="11"/>`).join('')}
+  ${[220, 350, 480].map((x) => `<rect class="shape" x="${x - 35}" y="125" width="70" height="90" opacity="0.35"/><circle class="stroke" cx="${x}" cy="170" r="7"/>`).join('')}
+  ${guide('M40 45H55 M40 80H89 M530 45H575 M530 265H575 M260 25V69 M340 25V69 M180 91V108 M220 108V163 M145 170H213 M350 177V292 M480 177V292 M315 215V238 M385 215V238')}
+  ${dimH(260, 340, 28)}<text x="300" y="18">P0</text>
+  <path class="stroke" d="M507 71L528 34"/><text x="536" y="28">D0</text>
+  ${dimV(562, 45, 265)}<text x="584" y="160">W</text>
+  ${dimV(42, 45, 80)}<text x="20" y="68">E1</text>
+  ${dimV(150, 80, 170)}<text x="134" y="132">F</text>
+  ${dimH(180, 220, 108)}<text x="162" y="113">P2</text>
+  ${dimV(400, 125, 215)}<text x="418" y="175">B0</text>
+  <path class="stroke" d="M485 165L505 147"/><text x="512" y="143">D1</text>
+  ${dimH(315, 385, 235)}<text x="350" y="255">A0</text>
+  ${dimV(285, 215, 265)}<text x="301" y="245">S1</text>
+  ${dimH(350, 480, 288)}<text x="415" y="309">P1</text>
+</svg>
+<figcaption>① 위에서 본 모습 — 둥근 것이 이송 구멍, 네모가 부품 칸입니다</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 600 140" role="img" aria-label="칸을 옆에서 자른 개념도: T, T1, T2, K0">
+  <path class="box" d="M60 40H230V100H370V40H540V52H382V112H218V52H60Z"/>
+  <rect class="shape" x="190" y="31" width="220" height="7"/>
+  <path class="stroke" d="M400 31L425 16"/><text x="441" y="16">T1</text>
+  ${dimV(95, 40, 52)}<text x="95" y="72">T</text>
+  ${dimV(300, 40, 100)}<text x="320" y="75">K0</text>
+  ${guide('M370 112H560 M540 40H560')}
+  ${dimV(555, 40, 112)}<text x="578" y="81">T2</text>
+</svg>
+<figcaption>② 옆에서 자른 모습 — 위의 얇은 띠가 커버 테이프입니다</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 600 150" role="img" aria-label="테이프를 구부린 개념도: R">
+  <path class="stroke" d="M130 75Q300 -5 470 75"/>
+  ${guide('M180 57L300 135L420 57')}
+  <path class="stroke" d="M300 135V35 M293 47L300 35L307 47"/>
+  <text x="318" y="95">R</text>
+</svg>
+<figcaption>③ 구부린 모습 — R은 구부림 반지름입니다</figcaption>
+</figure>`;
+
+// 칸을 네 구역으로 나누어 방향을 말하는 방법
+const quadrantFigure = `
+<figure>
+<svg viewBox="0 0 600 180" role="img" aria-label="부품 칸을 네 구역으로 나눈 그림">
+  <g class="stroke"><circle cx="220" cy="25" r="8"/><circle cx="265" cy="25" r="8"/><circle cx="310" cy="25" r="8"/><circle cx="355" cy="25" r="8"/></g>
+  <rect class="box" x="230" y="45" width="120" height="100"/>
+  <path class="stroke" d="M290 45V145 M230 95H350"/>
+  <text x="260" y="76">1</text><text x="320" y="76">2</text><text x="260" y="126">3</text><text x="320" y="126">4</text>
+  <text x="460" y="100">→ 풀리는 방향</text><text x="290" y="170">둥근 이송 구멍을 위에 두고 본 모습</text>
+</svg>
+<figcaption>"1번 핀이 1구역"처럼 말하면 방향을 헷갈리지 않습니다</figcaption>
+</figure>`;
+
+const tapeStandardPages = [
+  {
+    title: 'EIA-481 ① 무엇을 정한 규격인가',
+    html: `
+<p>부품 회사와 조립 공장의 기계가 서로 달라도 테이프를 걸면 바로 돌아가야 합니다. 그 약속 가운데 대표적인 것이 <strong>EIA-481</strong>입니다. 여기서 다루는 판은 2021년 8월의 F판입니다. 목적은 표면 실장 부품을 <strong>기계가 자동으로 다룰 수 있게</strong> 치수와 허용 범위를 정하는 것입니다.</p>
+${tapeFigure}
+<h2>다루는 테이프</h2>
+<ul>
+  <li>${term('emboss')}: 좁은 폭(4, 8, 12, 16, 24mm)부터 넓은 폭(32mm~200mm)까지</li>
+  <li>${term('punch')}: 8mm와 12mm</li>
+</ul>
+<p>규격은 캐리어 테이프, 커버 테이프, 릴, 테이프에 담긴 부품 모두에 적용됩니다.</p>
+<h2>주문서·견적 요청서에 적을 것</h2>
+<ol class="steps">
+  <li>따르는 규격의 이름과 번호</li>
+  <li>테이핑 품질 조건 (빠진 부품을 몇 개까지 허용하는지 포함)</li>
+  <li>용기와 릴의 표시 방법(필요하면 바코드), 릴 지름</li>
+  <li>운송 조건, 보관 조건과 보관 기간</li>
+  <li>부품을 담은 릴의 무게 — 너무 무거우면 공급 장치에 안 맞거나 사람이 들기 어렵습니다</li>
+</ol>
+<h2>함께 보는 문서</h2>
+<p>바코드 라벨, ${term('esd')} 대책 재료, 습기에 약한 부품의 포장 재료, JEDEC 부품 외형 등록 자료 등을 함께 봅니다. 아주 작은 부품이나 얇은 칩은 EIA-726, 747, 763, 971 같은 보충 규격이 따로 있습니다.</p>
+${EIA_NOTE}`,
+    sources: EIA_SOURCES,
+  },
+  {
+    title: 'EIA-481 ② 테이프 도면 읽기',
+    html: `
+<p>도면에는 영문 기호가 많지만 뜻을 알면 어렵지 않습니다.</p>
+${tapeTopFigure}
+<dl>
+  <dt>W</dt><dd>테이프 폭</dd>
+  <dt>P0</dt><dd>${term('sprocket')} 사이 간격. 여러 칸을 합친 누적 오차도 관리합니다.</dd>
+  <dt>P1</dt><dd>부품 칸 사이 간격 (${term('pitch')})</dd>
+  <dt>P2, F</dt><dd>구멍 중심에서 칸 중심까지의 거리 (P2는 길이 방향, F는 폭 방향)</dd>
+  <dt>D0, D1</dt><dd>이송 구멍 지름, 칸 바닥 구멍 지름. 바닥 구멍은 규격상 꼭 있어야 하는 것은 아닙니다.</dd>
+  <dt>E1</dt><dd>테이프 가장자리에서 이송 구멍까지의 거리</dd>
+  <dt>A0, B0, K0</dt><dd>${term('cavity')} 안쪽의 가로, 세로, 깊이. 부품에 맞춰 정하므로 고정된 값이 없습니다.</dd>
+  <dt>T, T1, T2</dt><dd>띠의 두께, 커버 테이프 두께, 칸까지 포함한 전체 두께</dd>
+  <dt>R</dt><dd>이 반지름으로 구부려도 손상되지 않아야 합니다</dd>
+  <dt>S1</dt><dd>커버 테이프를 붙일 가장자리 여유</dd>
+</dl>
+<p>32mm 이상의 넓은 테이프는 양쪽에 이송 구멍이 있고, 한쪽은 길쭉한 구멍입니다.</p>
+<p>테이프가 옆으로 휘는 정도(캠버)도 일정 길이를 기준으로 재서 제한합니다.</p>
+${EIA_NOTE}`,
+    sources: EIA_SOURCES,
+  },
+  {
+    title: 'EIA-481 ③ 칸 안에서 부품 지키기',
+    html: `
+<p>${term('cavity')}은 너무 크면 부품이 돌아다니고, 너무 작으면 꺼낼 수 없습니다. 그래서 A0, B0, K0를 정할 때 다음을 만족해야 합니다.</p>
+<ol class="steps">
+  <li><strong>튀어나오지 않기</strong> — 부품이 테이프 표면 밖으로 나오지 않아야 합니다.</li>
+  <li><strong>곧게 꺼내지기</strong> — 커버 테이프를 벗기면 걸림 없이 위로 들어 올릴 수 있어야 합니다.</li>
+  <li><strong>돌아가는 각도 제한</strong> — 칸 안에서 비틀어지는 각도에 한도가 있습니다. 위에서 본 각도와 옆으로 기운 각도를 모두 봅니다.</li>
+  <li><strong>옆으로 밀림 제한</strong> — 좌우·앞뒤로 움직이는 거리에도 한도가 있습니다.</li>
+</ol>
+<p>한도는 <strong>테이프 폭에 따라 다르고</strong>, 4mm 테이프는 부품 크기에 따라서도 다릅니다. 각도와 밀림 중에서는 <strong>각도(회전)를 우선</strong>해 관리합니다.</p>
+<p>검사 등을 위해 부품을 꺼낼 때는 칸의 아래쪽을 째서 꺼낼 수 있지만, 부품 기능에 영향을 주면 안 됩니다.</p>
+<div class="analogy"><strong>쉬운 비유 — 달걀판</strong><br>칸이 헐거우면 달걀이 구르고, 빡빡하면 꺼내다 깨집니다.</div>
+${EIA_NOTE}`,
+    sources: EIA_SOURCES,
+  },
+  {
+    title: 'EIA-481 ④ 부품 방향 정하기',
+    html: `
+<p>기판에 붙이는 기계는 부품이 <strong>늘 같은 방향</strong>으로 나온다고 믿고 집습니다. 그래서 방향 규칙이 있습니다.</p>
+${quadrantFigure}
+<p>기준은 <strong>1번 단자</strong>(1번 핀·볼)입니다. 따로 정해져 있지 않으면 점 표시, 깎인 모서리, 홈, 넓은 단자 같은 특징을 씁니다. 다리나 볼이 있는 부품(SOIC, BGA 등)은 단자가 칸 바닥을 향하게 담습니다.</p>
+<p>자주 쓰는 부품 모양은 규격에 방향 표가 있고, 표에 없으면 아래 순서로 정합니다.</p>
+<h2>직사각형 부품</h2>
+<ul>
+  <li>긴 쪽을 테이프 길이와 <strong>직각</strong>으로 놓습니다.</li>
+  <li>단자가 가장 많은 변이 있으면 그 변을 1·3구역 쪽에 둡니다. 안 되면 둥근 이송 구멍 쪽에 둡니다.</li>
+  <li>그런 변이 없으면 방향 표시를 둥근 이송 구멍 가까이에 둡니다.</li>
+</ul>
+<h2>정사각형 부품</h2>
+<ul>
+  <li>단자가 가장 많은 변이 있으면 1·3구역 쪽에 둡니다.</li>
+  <li>없고 방향 표시가 한 변에 가까우면, 그 변을 둥근 이송 구멍 쪽에 둡니다.</li>
+  <li>둘 다 아니면 방향 표시를 <strong>1구역</strong>에 둡니다.</li>
+</ul>
+<p>폭 4mm 테이프는 긴 쪽을 직각으로 놓고, 극성이 있는 부품은 한 방향으로 맞춥니다. 단자가 2개면 음극(캐소드)을 이송 구멍 쪽에 둡니다.</p>
+${EIA_NOTE}`,
+    sources: EIA_SOURCES,
+  },
+  {
+    title: 'EIA-481 ⑤ 커버 테이프, 품질, 문제 예방',
+    html: `
+<h2>품질 요구</h2>
+<ul>
+  <li><strong>알맞게 떼어지기</strong> — ${term('peel')}를 테이프 폭별 범위로 정하고, 당기는 각도와 속도를 맞춰 시험합니다.</li>
+  <li><strong>방해하지 않기</strong> — 커버 테이프가 감고 푸는 작업에 걸리면 안 됩니다.</li>
+  <li><strong>들러붙지 않기</strong> — 릴에 겹친 층끼리 붙으면 안 됩니다.</li>
+  <li><strong>부품에 해 없기</strong> — 포장 재료와 공정이 부품의 성능이나 표시를 해치면 안 됩니다.</li>
+  <li><strong>보관해도 괜찮기</strong> — 단자를 오염시키거나 납땜을 어렵게 하는 물질·기체가 나오면 안 되고, 커버가 저절로 벗겨지거나 종이 띠가 삭아 끊어지면 안 됩니다.</li>
+  <li><strong>연속 빈칸 없기</strong> — 어떤 이유로든 부품이 연달아 빠져 있으면 안 됩니다.</li>
+</ul>
+<h2>치수가 맞아도 생길 수 있는 문제</h2>
+<ul>
+  <li>테이프가 두껍거나 칸이 깊거나, 칸 간격이 아주 좁거나 넓거나, 릴이 크면 공급 장치에서 걸릴 수 있어 미리 협의합니다.</li>
+  <li>가장자리 여유(S1)가 좁으면 커버 테이프가 제대로 붙지 않을 수 있습니다.</li>
+  <li>커버를 벗길 때 생긴 정전기로 가벼운 부품이 달라붙거나 튀어 <strong>집기 실패</strong>가 날 수 있습니다.</li>
+  <li>긴 안내 통로를 지날 때 테이프가 휘어 있으면 걸릴 수 있습니다.</li>
+</ul>
+${EIA_NOTE}`,
+    sources: EIA_SOURCES,
+  },
+  {
+    title: 'EIA-481 ⑥ 리더, 트레일러, 릴',
+    html: `
+<h2>리더와 트레일러</h2>
+<p>테이프의 앞과 뒤에는 부품이 없는 여유 구간을 둡니다. 앞쪽의 ${term('leader')}는 기계에 끼우는 데 쓰고, 뒤쪽의 ${term('trailer')}는 마지막 부품까지 안전하게 쓰게 해 줍니다. 둘 다 최소 길이가 정해져 있고 이송 구멍이 있어야 합니다. 테이프 끝은 릴 중심에서 <strong>손상 없이 빠져야</strong> 합니다. 버려지는 양을 줄이려고 이 길이를 줄이자는 권고도 실려 있습니다.</p>
+<h2>릴</h2>
+<ul>
+  <li>정하는 항목: 바깥 지름, 가운데 심(허브) 지름, 축 구멍, 안쪽·바깥쪽 폭</li>
+  <li>구동 구멍이 있는 형태와 없는 형태가 있습니다.</li>
+  <li>부품을 담은 테이프가 심에 감겨도 손상되지 않아야 합니다.</li>
+  <li>지워지지 않는 <strong>재활용 표시</strong>를 합니다.</li>
+  <li>바코드 라벨을 붙일 때는 <strong>둥근 이송 구멍의 반대쪽</strong> 릴 면에 붙입니다.</li>
+</ul>
+${EIA_NOTE}`,
+    sources: EIA_SOURCES,
+  },
+];
+
 const chapterFive = [
   {
     title: '칩을 담는 세 가지 방법',
@@ -444,6 +681,10 @@ ${packingFigure}
   <li><strong>${term('tray')}</strong> — 바둑판처럼 나뉜 칸에 하나씩 놓습니다. 여러 장을 쌓아 단단히 묶습니다.</li>
   <li><strong>테이프와 릴</strong> — 긴 띠의 오목한 칸에 하나씩 담아 둥글게 감습니다.</li>
 </ul>
+<figure class="photo">
+  <img src="assets/photos/product-ic-tray.jpg" alt="여러 색의 IC 트레이" loading="lazy">
+  <figcaption>IC 트레이 — 색과 칸 크기가 여러 가지입니다</figcaption>
+</figure>
 <p>칩의 모양과 크기, 받는 곳의 작업 방식에 따라 고릅니다.</p>`,
     sources: [TI_PACKING],
   },
@@ -458,10 +699,27 @@ ${packingFigure}
   <li><strong>${term('covertape')}</strong> — 칸 위를 덮어 붙여 칩이 빠지지 않게 합니다.</li>
   <li><strong>${term('reel')}</strong> — 이 띠를 감아 두는 둥근 틀입니다.</li>
 </ol>
+<figure class="photo">
+  <img src="assets/photos/product-carrier-tape.jpg" alt="릴에 감긴 검은 캐리어 테이프" loading="lazy">
+  <figcaption>캐리어 테이프 — 오목한 칸이 줄지어 있습니다</figcaption>
+</figure>
+<figure class="photo">
+  <img src="assets/photos/product-cover-tape.jpg" alt="둥글게 감긴 커버 테이프 여러 개" loading="lazy">
+  <figcaption>커버 테이프 — 칸 위를 덮는 얇은 띠입니다</figcaption>
+</figure>
+<figure class="photo">
+  <img src="assets/photos/product-plastic-reel.jpg" alt="크기가 다른 검은 플라스틱 릴" loading="lazy">
+  <figcaption>릴 — 테이프를 감는 둥근 틀입니다</figcaption>
+</figure>
+<figure class="photo">
+  <img src="assets/photos/product-protect-band.jpg" alt="검은 보호 밴드와 릴" loading="lazy">
+  <figcaption>보호 밴드 — 릴에 감은 테이프의 바깥을 감싸 보호합니다</figcaption>
+</figure>
 <p>테이프와 릴의 치수는 <strong>EIA-481</strong> 같은 규격으로 정해 두어, 부품을 자동으로 집어 올리는 기계에 맞춥니다.</p>
 <div class="analogy"><strong>쉬운 비유 — 알약 포장</strong><br>알약이 한 칸에 하나씩 들어 있고 위를 얇은 막이 덮은 모습과 닮았습니다.</div>`,
     sources: [TI_PACKING, ['Wikipedia(영어): 표면 실장 기술', `${WIKI}Surface-mount_technology`]],
   },
+  ...tapeStandardPages,
   {
     title: '정전기와 습기 막기',
     html: `
@@ -474,16 +732,22 @@ ${packingFigure}
   <li>습기를 빨아들이는 ${term('desiccant')}를 함께 넣고</li>
   <li>봉투 안 습기를 알려 주는 ${term('hic')}를 넣습니다.</li>
 </ul>
+<figure class="photo">
+  <img src="assets/photos/humidity-card.jpg" alt="여섯 개의 점이 있는 습도 표시 카드" loading="lazy">
+  <figcaption>습도 표시 카드 — 동그라미 색이 바뀐 것을 보고 습기를 확인합니다<br><span class="credit">사진: Egandolfo, <a href="https://commons.wikimedia.org/wiki/File:6_Spot_Humidity_Indicator_Card.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> (크기를 줄임)</span></figcaption>
+</figure>
 <p>겉에는 바코드 라벨과, 습기에 주의하라는 표시를 붙입니다.</p>`,
     sources: [TI_PACKING, ['Wikipedia(영어): 정전기 방전', `${WIKI}Electrostatic_discharge`], ['Wikipedia(영어): 습기 민감 등급', `${WIKI}Moisture_sensitivity_level`]],
   },
-  ...closingPages(5, ['stick', 'tray', 'carriertape', 'covertape', 'reel', 'esd', 'mbb', 'desiccant', 'hic']),
+  ...closingPages(5, ['stick', 'tray', 'carriertape', 'covertape', 'reel', 'emboss', 'punch', 'sprocket', 'peel', 'cavity', 'pitch', 'leader', 'trailer', 'esd', 'mbb', 'desiccant', 'hic']),
 ];
 
 const quizFive = [
   { question: '캐리어 테이프의 칸 위를 덮어 칩이 빠지지 않게 하는 것은?', choices: ['트레이', '커버 테이프', '건조제'], answer: 1, reason: '칸 위에 붙여 봉합니다.' },
   { question: '습기를 머금은 패키지가 납땜 열을 받으면?', choices: ['갈라질 수 있다', '더 튼튼해진다', '아무 일도 없다'], answer: 0, reason: '속의 물이 수증기가 되어 부풀기 때문입니다.' },
   { question: '칩을 정전기에서 지키려면?', choices: ['물에 적신다', '그냥 종이에 싼다', '정전기 대책이 된 재료로 포장한다'], answer: 2, reason: '전기를 천천히 흘리거나 막는 재료를 씁니다.' },
+  { question: 'EIA-481에서 A0, B0, K0는 무엇의 크기일까?', choices: ['릴', '부품 칸', '이송 구멍'], answer: 1, reason: '칸 안쪽의 가로, 세로, 깊이이며 부품에 맞춰 정합니다.' },
+  { question: '테이프에서 부품 방향을 정할 때 기준은?', choices: ['1번 단자', '부품 색', '릴 지름'], answer: 0, reason: '1번 핀이나 볼의 위치로 방향을 맞춥니다.' },
 ];
 
 const chapterSix = [
