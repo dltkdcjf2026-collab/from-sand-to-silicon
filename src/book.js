@@ -22,6 +22,36 @@ export const GLOSSARY = {
   eds: ['EDS(전기적 다이 선별)', '웨이퍼 상태에서 칩을 하나씩 전기로 검사해 좋은 칩을 가려내는 일.'],
   yield: ['수율', '웨이퍼 한 장에 설계한 칩 수 가운데 좋은 칩이 나온 비율.'],
   packaging: ['패키징', '칩을 보호하고 바깥과 연결할 수 있게 포장하는 일.'],
+  memory: ['메모리 반도체', '데이터를 기억하는 반도체.'],
+  dram: ['DRAM(D램)', '빠르지만 전원을 끄면 내용이 사라지는 메모리.'],
+  nand: ['NAND(낸드플래시)', '전원을 꺼도 내용이 남는 저장용 메모리.'],
+  capacitor: ['커패시터', '전하를 잠깐 담아 두는 아주 작은 그릇 같은 부품.'],
+  refresh: ['리프레시', 'D램의 내용이 사라지지 않게 주기적으로 다시 채워 주는 일.'],
+  volatile: ['휘발성 / 비휘발성', '전원을 끄면 내용이 사라지면 휘발성, 남으면 비휘발성.'],
+  nand3d: ['3D 낸드', '기억 칸을 위로 여러 층 쌓은 낸드플래시.'],
+  hbm: ['HBM(고대역폭 메모리)', 'D램을 여러 층 쌓아 한 번에 많은 데이터를 주고받게 만든 메모리.'],
+  tsv: ['TSV(실리콘 관통 전극)', '칩을 위아래로 뚫어 층끼리 잇는 아주 가는 전기 통로.'],
+  interposer: ['인터포저', '여러 칩을 한 패키지 안에서 이어 주는 바닥판.'],
+  dicing: ['다이싱', '웨이퍼를 잘라 칩을 하나씩 나누는 일.'],
+  dieattach: ['다이 접착', '잘라 낸 칩을 받침에 붙이는 일.'],
+  wirebond: ['와이어 본딩', '가는 금속선으로 칩과 받침을 잇는 일.'],
+  flipchip: ['플립칩', '칩을 뒤집어 작은 돌기로 받침에 바로 붙이는 방식.'],
+  molding: ['몰딩', '칩을 단단한 수지로 감싸 보호하는 일.'],
+  pkgtest: ['패키지 테스트', '포장을 마친 칩의 기능을 마지막으로 확인하는 검사.'],
+  burnin: ['번인(Burn-in)', '높은 온도 등에서 미리 작동시켜 일찍 고장 날 부품을 걸러내는 일.'],
+  stick: ['스틱(튜브)', '칩을 한 줄로 넣는 긴 관 모양의 용기.'],
+  tray: ['트레이', '칸마다 칩을 하나씩 놓는 넓적한 판 모양의 용기.'],
+  carriertape: ['캐리어 테이프', '칩이 하나씩 들어가는 오목한 칸이 줄지어 있는 띠.'],
+  covertape: ['커버 테이프', '캐리어 테이프의 칸 위를 덮어 봉하는 얇은 띠.'],
+  reel: ['릴', '테이프를 감아 두는 둥근 틀.'],
+  esd: ['정전기 방전(ESD)', '쌓인 정전기가 한순간에 흐르는 현상.'],
+  mbb: ['방습 봉투', '습기가 거의 통하지 않는 포장 봉투.'],
+  desiccant: ['건조제', '습기를 빨아들이는 재료.'],
+  hic: ['습도 지시 카드', '색이 변해 봉투 안 습기를 알려 주는 카드.'],
+  idm: ['종합 반도체 회사(IDM)', '설계와 생산을 모두 하는 회사.'],
+  fabless: ['팹리스', '공장 없이 설계에 집중하는 회사.'],
+  foundry: ['파운드리', '다른 회사가 설계한 칩을 만들어 주는 곳.'],
+  osat: ['OSAT', '패키징과 테스트를 맡아 하는 회사.'],
 };
 
 const term = (key, label) => `<button type="button" class="term" data-term="${key}" aria-expanded="false">${label ?? GLOSSARY[key][0]}</button>`;
@@ -242,14 +272,294 @@ const quizTwo = [
     reason: '수율이 높을수록 같은 웨이퍼에서 쓸 수 있는 칩이 많습니다.' },
 ];
 
+// HBM을 옆에서 본 그림: 바닥판(인터포저) 위에 GPU와 쌓은 D램
+const hbmFigure = `
+<figure>
+<svg viewBox="0 0 600 180" role="img" aria-label="바닥판 위에 GPU와, D램을 여러 층 쌓은 HBM이 나란히 놓인 그림">
+  <rect class="box" x="40" y="125" width="520" height="20"/>
+  <rect class="box" x="80" y="75" width="190" height="50"/>
+  <rect class="box" x="340" y="105" width="180" height="20"/>
+  <rect class="box" x="340" y="85" width="180" height="20"/>
+  <rect class="box" x="340" y="65" width="180" height="20"/>
+  <rect class="box" x="340" y="45" width="180" height="20"/>
+  <path class="stroke" d="M380 45V125 M430 45V125 M480 45V125"/>
+  <text x="175" y="105">GPU(계산)</text><text x="430" y="30">HBM = 쌓은 D램</text><text x="300" y="168">바닥판(인터포저) · 세로선은 TSV</text>
+</svg>
+<figcaption>계산하는 칩 바로 옆에 메모리를 층층이 쌓아 둔 모습 (층수는 단순하게 그렸습니다)</figcaption>
+</figure>`;
+
+const chapterThree = [
+  {
+    title: '메모리 반도체란?',
+    html: `
+<p>반도체 칩은 하는 일에 따라 크게 나누어 볼 수 있습니다. <strong>계산하는 칩</strong>(CPU, GPU 등)과 <strong>기억하는 칩</strong>, 즉 ${term('memory')}입니다. Samsung, SK hynix, Micron은 메모리를 만드는 대표적인 회사들입니다.</p>
+<p>이 장에서는 자주 듣는 세 이름을 살펴봅니다.</p>
+<ul>
+  <li><strong>DRAM(D램)</strong> — 빠르지만 전원을 끄면 지워지는 작업 공간</li>
+  <li><strong>NAND(낸드플래시)</strong> — 전원을 꺼도 남는 저장 공간</li>
+  <li><strong>HBM</strong> — D램을 높이 쌓아 한 번에 많이 주고받게 만든 것</li>
+</ul>
+<div class="analogy"><strong>쉬운 비유 — 책상과 서랍</strong><br>D램은 <strong>책상 위</strong>입니다. 펼쳐 놓고 바로 일하지만 자리를 뜨면 치워집니다. 낸드는 <strong>서랍</strong>입니다. 꺼내는 데 시간이 걸리지만 넣어 둔 것이 그대로 남습니다.</div>`,
+    sources: [
+      ['SK hynix 뉴스룸: D램과 낸드플래시의 차이', 'https://news.skhynix.co.kr/dram-and-nand-flash/'],
+      ['삼성전자 반도체: AI 반도체와 HBM', 'https://semiconductor.samsung.com/kr/news-events/tech-blog/part-1-the-evolution-of-ai-and-ai-chips-and-the-hbm-that-powers-them/'],
+    ],
+  },
+  {
+    title: 'DRAM: 빠른 작업 공간',
+    html: `
+<p>${term('dram')}의 기억 칸 하나는 <strong>${term('transistor')} 1개와 ${term('capacitor')} 1개</strong>로 되어 있습니다. 커패시터에 전하가 차 있는지 비어 있는지로 1과 0을 구분합니다.</p>
+<p>그런데 커패시터에 담긴 전하는 조금씩 새어 나갑니다. 그래서 지워지기 전에 주기적으로 다시 채워 줘야 하는데, 이것을 ${term('refresh')}라고 합니다. 전원을 끄면 내용이 사라지므로 ${term('volatile')} 메모리라고 부릅니다.</p>
+<p>대신 읽고 쓰는 속도가 낸드보다 훨씬 빨라, 컴퓨터와 스마트폰이 지금 하는 일을 올려 두는 <strong>주기억장치</strong>로 씁니다.</p>
+<div class="analogy"><strong>쉬운 비유 — 구멍 난 물컵</strong><br>물(전하)이 조금씩 새는 컵이라 계속 다시 채워 줘야 "가득 참"을 기억할 수 있습니다.</div>`,
+    sources: [
+      ['SK hynix 뉴스룸: D램과 낸드플래시의 차이', 'https://news.skhynix.co.kr/dram-and-nand-flash/'],
+      ['Wikipedia(영어): D램', 'https://en.wikipedia.org/wiki/Dynamic_random-access_memory'],
+    ],
+  },
+  {
+    title: 'NAND: 꺼도 남는 저장 공간',
+    html: `
+<p>${term('nand')}는 기억 칸 하나가 <strong>트랜지스터 1개</strong>입니다. 트랜지스터 안에 전자를 가두어 두는 방이 있어, 전원을 꺼도 내용이 남습니다. 그래서 ${term('volatile', '비휘발성')} 메모리라고 하며 스마트폰, USB 메모리, SSD에 씁니다.</p>
+<h2>한 칸에 몇 비트를 담을까</h2>
+<p>한 칸에 1비트를 담으면 SLC, 2비트는 MLC, 3비트는 TLC, 4비트는 QLC라고 부릅니다. 많이 담을수록 같은 크기에 더 많이 저장하지만, 대체로 느려지고 수명이 짧아집니다.</p>
+<h2>위로 쌓기 — 3D 낸드</h2>
+<p>옆으로 칸을 늘리기 어려워지자 칸을 <strong>위로 여러 층</strong> 쌓는 ${term('nand3d')}가 쓰입니다.</p>
+<div class="analogy"><strong>쉬운 비유 — 아파트</strong><br>땅이 좁으면 건물을 높이 올리듯, 저장 칸을 층층이 올려 용량을 늘립니다.</div>`,
+    sources: [
+      ['삼성전자 반도체: 플래시 메모리', 'https://semiconductor.samsung.com/kr/support/tools-resources/dictionary/semiconductor-glossary-flash-memory/'],
+      ['SK hynix 뉴스룸: D램과 낸드플래시의 차이', 'https://news.skhynix.co.kr/dram-and-nand-flash/'],
+      ['Wikipedia(영어): 플래시 메모리', 'https://en.wikipedia.org/wiki/Flash_memory'],
+    ],
+  },
+  {
+    title: 'HBM: 높이 쌓은 D램',
+    html: `
+<p>AI 계산을 하는 GPU는 한꺼번에 많은 데이터를 받아야 합니다. 계산이 빨라도 데이터가 늦게 오면 기다리게 됩니다. 이 문제를 줄이려고 만든 것이 ${term('hbm')}입니다.</p>
+${hbmFigure}
+<ol class="steps">
+  <li><strong>쌓기</strong> — D램 ${term('die', '다이')} 여러 개를 위로 쌓습니다.</li>
+  <li><strong>뚫어 잇기</strong> — 칩을 관통하는 전극인 ${term('tsv')}로 층끼리 연결합니다.</li>
+  <li><strong>가까이 두기</strong> — ${term('interposer')} 같은 연결 기술로 GPU 옆에, 하나의 ${term('packaging', '패키지')} 안에 둡니다.</li>
+</ol>
+<p>핵심은 <strong>데이터가 다니는 길이 많다</strong>는 점입니다. 삼성전자 자료 기준으로 HBM3E는 1,024개, 다음 세대인 HBM4는 2,048개입니다.</p>
+<div class="analogy"><strong>쉬운 비유 — 고속도로 차선</strong><br>차 한 대를 더 빨리 달리게 하는 대신, 차선을 아주 많이 늘려 한 번에 많이 지나가게 합니다.</div>`,
+    sources: [
+      ['삼성전자 반도체: HBM 제품 소개', 'https://semiconductor.samsung.com/kr/dram/hbm/'],
+      ['삼성전자 반도체: AI 반도체와 HBM', 'https://semiconductor.samsung.com/kr/news-events/tech-blog/part-1-the-evolution-of-ai-and-ai-chips-and-the-hbm-that-powers-them/'],
+      ['SK hynix 뉴스룸: AI와 HBM', 'https://news.skhynix.co.kr/jeonginseong-column-ai-2/'],
+    ],
+  },
+  ...closingPages(3, ['memory', 'dram', 'nand', 'capacitor', 'refresh', 'volatile', 'nand3d', 'hbm', 'tsv', 'interposer']),
+];
+
+const quizThree = [
+  { question: '전원을 끄면 내용이 사라지는 메모리는?', choices: ['DRAM', 'NAND', '둘 다 남는다'], answer: 0,
+    reason: 'D램은 휘발성, 낸드는 비휘발성입니다.' },
+  { question: 'DRAM에 "리프레시"가 필요한 이유는?', choices: ['화면을 새로 그리려고', '커패시터의 전하가 새어 나가서', '저장 용량을 늘리려고'], answer: 1,
+    reason: '새기 전에 주기적으로 다시 채워 줍니다.' },
+  { question: 'HBM을 가장 잘 설명한 것은?', choices: ['낸드를 작게 만든 것', '계산을 대신하는 칩', 'D램을 쌓아 데이터 길을 늘린 것'], answer: 2,
+    reason: '쌓은 D램을 TSV로 잇고 GPU 가까이에 둡니다.' },
+];
+
+const HYNIX = 'https://news.skhynix.co.kr/';
+const WIKI = 'https://en.wikipedia.org/wiki/';
+const TI_PACKING = ['Texas Instruments(영어 PDF): 반도체 포장 방법', 'https://www.ti.com/lit/an/szza021c/szza021c.pdf'];
+
+const chapterFour = [
+  {
+    title: '패키징: 칩에 옷과 다리 달기',
+    html: `
+<p>웨이퍼 위의 ${term('die', '다이')}는 아주 얇고 약합니다. ${term('packaging')}은 이 칩을 <strong>보호</strong>하고, 바깥 기판과 <strong>전기로 연결</strong>하는 일입니다.</p>
+<ol class="steps">
+  <li><strong>뒷면 갈기</strong> — 웨이퍼를 원하는 두께가 될 때까지 갈아 냅니다.</li>
+  <li><strong>자르기</strong> — 톱날이나 레이저로 칩을 하나씩 나눕니다. 이것이 ${term('dicing')}입니다.</li>
+  <li><strong>붙이기</strong> — 칩을 받침(기판이나 리드프레임)에 접착제로 붙이는 ${term('dieattach')}를 합니다.</li>
+  <li><strong>연결하기</strong> — 칩과 받침을 전기로 잇습니다.</li>
+  <li><strong>감싸기</strong> — 단단한 수지로 덮는 ${term('molding')}으로 충격과 화학 물질을 막습니다.</li>
+  <li><strong>마무리</strong> — 제품 정보를 새기고, 필요한 경우 바깥과 닿는 작은 납땜 구슬(솔더볼)을 붙입니다.</li>
+</ol>
+<p>제품 종류에 따라 순서와 방법은 달라집니다.</p>`,
+    sources: [
+      ['SK hynix 뉴스룸: 컨벤셔널 패키지 공정', `${HYNIX}seominsuk-column-types-of-packages-6/`],
+    ],
+  },
+  {
+    title: '연결 방식: 와이어 본딩과 플립칩',
+    html: `
+<h2>와이어 본딩 — 가는 금속선으로 잇기</h2>
+<p>${term('wirebond')}은 칩의 연결 자리와 받침을 아주 가는 금속선으로 잇는 방법입니다. 금선을 많이 씁니다.</p>
+<h2>플립칩 — 뒤집어서 바로 붙이기</h2>
+<p>${term('flipchip')}은 칩 표면에 작은 돌기(범프)를 만들고, 칩을 뒤집어 받침에 바로 붙입니다. 전기가 가는 길이 짧아져 빠른 동작에 유리합니다.</p>
+<div class="analogy"><strong>쉬운 비유 — 전선과 콘센트</strong><br>와이어 본딩은 긴 전선을 한 가닥씩 꽂는 것, 플립칩은 플러그를 콘센트에 바로 끼우는 것과 비슷합니다.</div>`,
+    sources: [
+      ['SK hynix 뉴스룸: 와이어 본딩', `${HYNIX}wire-bonding/`],
+      ['SK hynix 뉴스룸: 패키징의 연결 기술', `${HYNIX}interconnection-for-advanced-packaging/`],
+      ['SK hynix 뉴스룸: 반도체 패키지의 종류', `${HYNIX}seominsuk-column-types-of-packages-1/`],
+    ],
+  },
+  {
+    title: '테스트: 내보내기 전에 확인하기',
+    html: `
+<p>검사는 한 번으로 끝나지 않습니다. 2장에서 본 ${term('eds')}가 <strong>자르기 전</strong> 검사라면, ${term('pkgtest')}는 <strong>포장을 마친 뒤</strong> 전기 기능과 동작을 마지막으로 확인합니다.</p>
+<p>전자 부품에는 높은 온도에서(때로는 전압도 높여) 미리 작동시켜, 일찍 고장 날 것을 걸러내는 ${term('burnin')}을 하기도 합니다.</p>
+<div class="analogy"><strong>쉬운 비유 — 새 신발 길들이기 검사</strong><br>손님에게 보내기 전에 일부러 힘든 조건에서 써 보아, 약한 것은 미리 드러나게 합니다.</div>`,
+    sources: [
+      ['SK hynix 뉴스룸: 패키징 순서와 최종 검사', `${HYNIX}hyschool_30/`],
+      ['Wikipedia(영어): 번인', `${WIKI}Burn-in`],
+    ],
+  },
+  ...closingPages(4, ['packaging', 'dicing', 'dieattach', 'wirebond', 'flipchip', 'molding', 'pkgtest', 'burnin']),
+];
+
+const quizFour = [
+  { question: '웨이퍼를 낱개의 칩으로 나누는 일은?', choices: ['몰딩', '다이싱', '도핑'], answer: 1, reason: '톱날이나 레이저로 자릅니다.' },
+  { question: '칩을 뒤집어 돌기로 바로 붙이는 방법은?', choices: ['플립칩', '와이어 본딩', '식각'], answer: 0, reason: '전기가 가는 길이 짧아집니다.' },
+  { question: '패키지 테스트는 언제 할까?', choices: ['웨이퍼를 만들기 전', '회로를 그리기 전', '포장을 마친 뒤'], answer: 2, reason: '완성된 제품의 기능을 마지막으로 확인합니다.' },
+];
+
+// 담는 방법 세 가지를 위에서 본 그림
+const packingFigure = `
+<figure>
+<svg viewBox="0 0 600 150" role="img" aria-label="스틱, 트레이, 테이프와 릴">
+  <rect class="box" x="20" y="55" width="160" height="34" rx="6"/>
+  <path class="shape" d="M32 62h26v20H32z M66 62h26v20H66z M100 62h26v20h-26z M134 62h26v20h-26z"/>
+  <rect class="box" x="220" y="25" width="160" height="90" rx="6"/>
+  <path class="shape" d="M235 38h30v26h-30z M285 38h30v26h-30z M335 38h30v26h-30z M235 76h30v26h-30z M285 76h30v26h-30z M335 76h30v26h-30z"/>
+  <circle class="box" cx="485" cy="70" r="48"/><circle class="stroke" cx="485" cy="70" r="14"/>
+  <path class="stroke" d="M485 118H575"/>
+  <text x="100" y="140">스틱(튜브)</text><text x="300" y="140">트레이</text><text x="500" y="140">테이프 &amp; 릴</text>
+</svg>
+<figcaption>반도체를 담는 대표적인 세 가지 방법 (단순하게 그렸습니다)</figcaption>
+</figure>`;
+
+const chapterFive = [
+  {
+    title: '칩을 담는 세 가지 방법',
+    html: `
+<p>완성된 칩은 작고 예민해서 아무 상자에나 담을 수 없습니다. 운반하면서 보호하고, 받는 곳의 기계가 꺼내 쓰기 좋아야 합니다.</p>
+${packingFigure}
+<ul>
+  <li><strong>${term('stick')}</strong> — 긴 관 안에 칩을 한 줄로 넣습니다.</li>
+  <li><strong>${term('tray')}</strong> — 바둑판처럼 나뉜 칸에 하나씩 놓습니다. 여러 장을 쌓아 단단히 묶습니다.</li>
+  <li><strong>테이프와 릴</strong> — 긴 띠의 오목한 칸에 하나씩 담아 둥글게 감습니다.</li>
+</ul>
+<p>칩의 모양과 크기, 받는 곳의 작업 방식에 따라 고릅니다.</p>`,
+    sources: [TI_PACKING],
+  },
+  {
+    title: '트레이와 테이프·릴 자세히 보기',
+    html: `
+<h2>트레이</h2>
+<p>트레이는 업계 표준인 <strong>JEDEC</strong> 규격의 바깥 크기로 만들고, 그 안에 같은 간격의 칸을 둡니다. 습기를 빼려고 트레이째 굽는 경우에는 높은 온도를 견디는 것을 씁니다.</p>
+<h2>테이프와 릴</h2>
+<ol class="steps">
+  <li><strong>${term('carriertape')}</strong> — 칩이 들어갈 오목한 칸이 줄지어 있는 띠입니다.</li>
+  <li><strong>${term('covertape')}</strong> — 칸 위를 덮어 붙여 칩이 빠지지 않게 합니다.</li>
+  <li><strong>${term('reel')}</strong> — 이 띠를 감아 두는 둥근 틀입니다.</li>
+</ol>
+<p>테이프와 릴의 치수는 <strong>EIA-481</strong> 같은 규격으로 정해 두어, 부품을 자동으로 집어 올리는 기계에 맞춥니다.</p>
+<div class="analogy"><strong>쉬운 비유 — 알약 포장</strong><br>알약이 한 칸에 하나씩 들어 있고 위를 얇은 막이 덮은 모습과 닮았습니다.</div>`,
+    sources: [TI_PACKING, ['Wikipedia(영어): 표면 실장 기술', `${WIKI}Surface-mount_technology`]],
+  },
+  {
+    title: '정전기와 습기 막기',
+    html: `
+<h2>정전기</h2>
+<p>손끝에서 느끼는 ${term('esd')}도 칩에는 큰 손상을 줄 수 있습니다. 그래서 전기를 천천히 흘려보내거나 막아 주는 재료로 만든 용기와 봉투를 씁니다.</p>
+<h2>습기</h2>
+<p>플라스틱 패키지는 공기 속 습기를 머금습니다. 그 상태로 납땜의 높은 열을 받으면 속의 물이 수증기가 되어 <strong>패키지가 갈라질</strong> 수 있습니다. 습기에 약한 칩은 이렇게 포장합니다.</p>
+<ul>
+  <li>${term('mbb')}에 넣고</li>
+  <li>습기를 빨아들이는 ${term('desiccant')}를 함께 넣고</li>
+  <li>봉투 안 습기를 알려 주는 ${term('hic')}를 넣습니다.</li>
+</ul>
+<p>겉에는 바코드 라벨과, 습기에 주의하라는 표시를 붙입니다.</p>`,
+    sources: [TI_PACKING, ['Wikipedia(영어): 정전기 방전', `${WIKI}Electrostatic_discharge`], ['Wikipedia(영어): 습기 민감 등급', `${WIKI}Moisture_sensitivity_level`]],
+  },
+  ...closingPages(5, ['stick', 'tray', 'carriertape', 'covertape', 'reel', 'esd', 'mbb', 'desiccant', 'hic']),
+];
+
+const quizFive = [
+  { question: '캐리어 테이프의 칸 위를 덮어 칩이 빠지지 않게 하는 것은?', choices: ['트레이', '커버 테이프', '건조제'], answer: 1, reason: '칸 위에 붙여 봉합니다.' },
+  { question: '습기를 머금은 패키지가 납땜 열을 받으면?', choices: ['갈라질 수 있다', '더 튼튼해진다', '아무 일도 없다'], answer: 0, reason: '속의 물이 수증기가 되어 부풀기 때문입니다.' },
+  { question: '칩을 정전기에서 지키려면?', choices: ['물에 적신다', '그냥 종이에 싼다', '정전기 대책이 된 재료로 포장한다'], answer: 2, reason: '전기를 천천히 흘리거나 막는 재료를 씁니다.' },
+];
+
+const chapterSix = [
+  {
+    title: '누가 무엇을 할까',
+    html: `
+<p>칩 하나가 나오기까지 여러 회사가 일을 나눕니다. 뉴스에 자주 나오는 이름들입니다.</p>
+<dl>
+  <dt>${term('idm')}</dt><dd>설계와 생산을 모두 하는 회사</dd>
+  <dt>${term('fabless')}</dt><dd>설계만 하고 생산은 맡기는 회사 (예: NVIDIA, Qualcomm)</dd>
+  <dt>${term('foundry')}</dt><dd>남이 설계한 칩을 만들어 주는 곳 (예: TSMC)</dd>
+  <dt>${term('osat')}</dt><dd>패키징과 테스트를 맡아 하는 회사 (예: ASE, Amkor)</dd>
+  <dt>장비·재료 회사</dt><dd>공장에 필요한 기계와 재료를 대는 회사 (예: 장비의 ASML, 웨이퍼의 Shin-Etsu)</dd>
+</dl>
+<div class="analogy"><strong>쉬운 비유 — 책 만들기</strong><br>작가(팹리스)가 글을 쓰고, 인쇄소(파운드리)가 찍고, 제본소(OSAT)가 묶어 냅니다. 모두 직접 하는 출판사는 IDM에 해당합니다.</div>`,
+    sources: [
+      ['Wikipedia(영어): 반도체 산업', `${WIKI}Semiconductor_industry`],
+      ['Wikipedia(영어): 파운드리 모델', `${WIKI}Foundry_model`],
+      ['Wikipedia(영어): 반도체 제조', `${WIKI}Semiconductor_device_fabrication`],
+      ['Wikipedia(영어): ASE', `${WIKI}ASE_Group`],
+      ['Wikipedia(영어): Amkor', `${WIKI}Amkor_Technology`],
+      ['Shin-Etsu: 실리콘 웨이퍼', 'https://www.shinetsu.co.jp/en/products/electronics-materials/silicon-wafers/'],
+    ],
+  },
+  {
+    title: 'Samsung, SK hynix, Micron',
+    html: `
+<p>세 회사는 ${term('memory')} 분야의 "빅3"로 불립니다. 2026년 12월에 확인한 큰 그림입니다.</p>
+<dl>
+  <dt>Samsung Electronics (한국 수원)</dt><dd>DRAM, NAND, HBM 같은 메모리와 함께 파운드리, 시스템 반도체 설계도 합니다.</dd>
+  <dt>SK hynix (한국 이천)</dt><dd>메모리가 중심입니다. DRAM, HBM, NAND를 만들며 이천·청주와 중국에 생산 시설이 있습니다.</dd>
+  <dt>Micron Technology (미국 보이시)</dt><dd>DRAM, NAND, HBM, SSD를 만듭니다.</dd>
+</dl>
+<p>회사의 순위나 점유율은 분기마다 바뀌므로 이 책에는 적지 않았습니다. 최근 소식은 <a href="#/news">최신 뉴스</a>에서 확인하세요.</p>`,
+    sources: [
+      ['Wikipedia(영어): Samsung Electronics', `${WIKI}Samsung_Electronics`],
+      ['삼성전자 반도체', 'https://semiconductor.samsung.com/kr/'],
+      ['Wikipedia(영어): SK hynix', `${WIKI}SK_Hynix`],
+      ['Wikipedia(영어): Micron Technology', `${WIKI}Micron_Technology`],
+    ],
+  },
+  {
+    title: '반도체 뉴스 읽는 법',
+    guide: true, // 사실 설명이 아닌 안내 쪽이라 근거 링크가 없다
+    html: `
+<p>이제 뉴스에 나오는 말을 이 책의 장과 연결해 볼 수 있습니다.</p>
+<ul>
+  <li><strong>"웨이퍼", "12인치"</strong> → <a href="#/ch1/3">1장</a></li>
+  <li><strong>"EUV", "수율"</strong> → <a href="#/ch2/2">2장</a></li>
+  <li><strong>"HBM4", "D램 가격"</strong> → <a href="#/ch3/4">3장</a></li>
+  <li><strong>"후공정", "패키징 투자"</strong> → <a href="#/ch4/1">4장</a></li>
+</ul>
+<h2>읽을 때 살펴볼 것</h2>
+<ul>
+  <li>회사가 <strong>직접 발표한 것</strong>인지, 업계의 <strong>추정</strong>인지</li>
+  <li>"개발", "양산", "공급"은 서로 다른 단계라는 점</li>
+  <li>기사가 나온 <strong>날짜</strong></li>
+</ul>
+<p class="note">이 책은 공부용이며 투자 판단을 돕는 자료가 아닙니다.</p>`,
+  },
+  ...closingPages(6, ['idm', 'fabless', 'foundry', 'osat']),
+];
+
+const quizSix = [
+  { question: '설계만 하고 생산은 맡기는 회사는?', choices: ['파운드리', '팹리스', 'OSAT'], answer: 1, reason: '공장 없이 설계에 집중합니다.' },
+  { question: '남이 설계한 칩을 만들어 주는 곳은?', choices: ['파운드리', '팹리스', '장비 회사'], answer: 0, reason: 'TSMC가 대표적인 예입니다.' },
+  { question: 'Samsung, SK hynix, Micron이 함께 "빅3"로 불리는 분야는?', choices: ['장비', '설계 도구', '메모리'], answer: 2, reason: '세 회사 모두 D램과 낸드를 만듭니다.' },
+];
+
 export const CHAPTERS = [
   { title: '1장. 모래가 웨이퍼가 되기까지', pages: chapterOne, quiz: quizOne },
   { title: '2장. 칩을 만드는 8대 공정', pages: chapterTwo, quiz: quizTwo },
+  { title: '3장. DRAM, NAND, HBM은 무엇이 다른가', pages: chapterThree, quiz: quizThree },
+  { title: '4장. 패키징과 테스트', pages: chapterFour, quiz: quizFour },
+  { title: '5장. 칩은 어떻게 포장되어 운반되나', pages: chapterFive, quiz: quizFive },
+  { title: '6장. 산업 지도: Samsung, SK hynix, Micron', pages: chapterSix, quiz: quizSix },
 ];
 
-export const UPCOMING = [
-  '3장. DRAM, NAND, HBM은 무엇이 다른가',
-  '4장. 패키징과 테스트',
-  '5장. 칩은 어떻게 포장되어 운반되나',
-  '6장. 산업 지도: Samsung, SK hynix, Micron',
-];
+export const UPCOMING = [];
