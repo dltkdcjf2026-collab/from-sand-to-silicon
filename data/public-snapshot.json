@@ -184,6 +184,18 @@
   "source": "SK hynix 뉴스룸",
   "type": "official",
   "lang": "ko",
+  "title": "[상생 IN사이드] “로봇청소기가 자꾸 부딪혀서…” 학생들이 AI코딩으로 일상을 바꾸는 여주 ‘행복AI스터디랩’",
+  "link": "https://news.skhynix.co.kr/shared-growth-inside-ep6/",
+  "date": "2026-12-30T23:30:31.000Z",
+  "companies": [
+   "skhynix"
+  ]
+ },
+ {
+  "sourceId": "skhynix",
+  "source": "SK hynix 뉴스룸",
+  "type": "official",
+  "lang": "ko",
   "title": "SK하이닉스, ‘HBM4E’ 개발 완료하고 양산 개시",
   "link": "https://news.skhynix.co.kr/mass-production-hbm4e-2/",
   "date": "2026-12-27T00:38:37.000Z",
@@ -211,18 +223,6 @@
   "title": "SK하이닉스-기획예산처, ‘탄소제거 산업 육성’ 업무협약 체결",
   "link": "https://news.skhynix.co.kr/carbon-removal-industry-mou-2026-2/",
   "date": "2026-12-18T04:18:25.000Z",
-  "companies": [
-   "skhynix"
-  ]
- },
- {
-  "sourceId": "skhynix",
-  "source": "SK hynix 뉴스룸",
-  "type": "official",
-  "lang": "ko",
-  "title": "AI 서비스마다 ‘최적 메모리’가 다르다… SK하이닉스, 소자부터 AI 시스템까지 잇는 차세대 HBM ‘STCO’ 플랫폼 IEDM 2026서 공개",
-  "link": "https://news.skhynix.co.kr/hbm-stco-in-iedm-2026-7/",
-  "date": "2026-12-17T05:35:20.000Z",
   "companies": [
    "skhynix"
   ]
